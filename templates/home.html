@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pragati Node | Digital Progress Gateway | Government of Maharashtra</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --obsidian: #121212; 
+            --champagne: #c5a059; 
+            --stone: #f8f7f2; 
+            --white: #ffffff;
+            --border-soft: #e8e6e1;
+            --success-muted: #d4edda;
+        }
+        
+        body { 
+            background-color: var(--stone); 
+            color: var(--obsidian); 
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Top Official Strip */
+        .top-official-bar {
+            background: var(--obsidian);
+            color: var(--champagne);
+            padding: 10px 80px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* Minimalist Nav */
+        .navbar { 
+            background: var(--white); 
+            padding: 1.5rem 80px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .navbar-brand { 
+            font-family: 'Playfair Display', serif; 
+            font-weight: 900; 
+            font-size: 1.8rem; 
+            color: var(--obsidian) !important;
+            letter-spacing: -1.5px;
+        }
+
+        /* Hero Section */
+        .hero { 
+            padding: 100px 0; 
+            text-align: center;
+            background: var(--white);
+            border-bottom: 1px solid var(--border-soft);
+        }
+        
+        .rajmudra-text {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--obsidian);
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .hero-badge {
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--champagne);
+            display: block;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 { 
+            font-family: 'Playfair Display', serif; 
+            font-weight: 900; 
+            font-size: clamp(3.5rem, 10vw, 6.5rem); 
+            line-height: 0.85;
+            letter-spacing: -4px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 span {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--champagne);
+        }
+
+        .marathi-quote {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+            border-left: 3px solid var(--champagne);
+            background: #fffcf5;
+        }
+
+        .marathi-quote p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            color: var(--obsidian);
+        }
+
+        /* Instruction Section */
+        .instruction-grid {
+            padding: 80px;
+            background: var(--white);
+        }
+
+        .section-label {
+            font-weight: 800;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--champagne);
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .section-label::after { content: ""; flex-grow: 1; height: 1px; background: var(--border-soft); }
+
+        .info-card {
+            background: var(--stone);
+            padding: 40px;
+            border: 1px solid var(--border-soft);
+            height: 100%;
+            transition: 0.3s;
+        }
+        .info-card:hover { border-color: var(--champagne); }
+        .info-card h5 { 
+            font-family: 'Playfair Display', serif; 
+            font-weight: 800; 
+            margin-bottom: 20px;
+            color: var(--obsidian);
+        }
+
+        /* Editorial Section */
+        .editorial-container {
+            background: var(--white);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-top: 1px solid var(--border-soft);
+        }
+        .editorial-text { padding: 80px; display: flex; flex-direction: column; justify-content: center; }
+        .editorial-img { width: 100%; height: 100%; min-height: 500px; object-fit: cover; }
+
+        /* Buttons */
+        .btn-obsidian {
+            background: var(--obsidian);
+            color: var(--white);
+            padding: 18px 45px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-decoration: none;
+            transition: 0.4s;
+            display: inline-block;
+            border: 1px solid var(--obsidian);
+        }
+        .btn-obsidian:hover { background: transparent; color: var(--obsidian); }
+
+        .btn-outline-obsidian {
+            background: transparent;
+            color: var(--obsidian);
+            padding: 18px 45px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-decoration: none;
+            transition: 0.4s;
+            display: inline-block;
+            border: 1px solid var(--obsidian);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="top-official-bar">
+        <div>MAHARASHTRA SHASAN • GOVERNMENT OF MAHARASHTRA</div>
+        <div>PRAGATI NODE GATEWAY • २०२६</div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container-fluid d-flex justify-content-between align-items-center p-0">
+            <a class="navbar-brand" href="/">PRAGATI NODE.</a>
+            <div class="d-flex align-items-center gap-5">
+                <a href="{{ url_for('login') }}" class="text-dark text-decoration-none small fw-bold" style="letter-spacing: 2px;">CITIZEN LOGIN</a>
+                <a href="{{ url_for('officer_login') }}" class="btn-obsidian btn-sm">OFFICER PORTAL</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero container-fluid">
+        <span class="rajmudra-text">"प्रतिपच्चंद्रलेखेव वर्धिष्णुर्विश्ववंदिता"</span>
+        <span class="hero-badge">Digital Progress Reimagined</span>
+        
+        <h1>PRAGATI<br><span>Governance.</span></h1>
+        
+        <div class="marathi-quote">
+            <p>"जे का रंजले गांजले! त्यांसी म्हणे जो आपुले..."</p>
+            <small class="text-muted fw-bold">संत तुकाराम महाराज (Sant Tukaram Maharaj)</small>
+        </div>
+
+        <p class="mx-auto text-muted mb-5" style="max-width: 600px;">
+            Maharashtra's premier digital gateway for seamless public services. Fast, secure, and built for the modern citizen.
+        </p>
+
+        <div class="d-flex justify-content-center gap-4">
+            <a href="{{ url_for('login') }}" class="btn-obsidian">प्रवेश करा (Login)</a>
+            <a href="#instructions" class="btn-outline-obsidian">महत्वाच्या सूचना</a>
+        </div>
+    </header>
+
+    <section id="instructions" class="instruction-grid">
+        <div class="section-label">महत्वाच्या सूचना (Important Instructions)</div>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="info-card">
+                    <h5>नोंदणी मार्गदर्शक (Registration)</h5>
+                    <ul class="list-unstyled lh-lg text-muted small">
+                        <li><i class="fas fa-check me-2 text-success"></i> आधार कार्ड मोबाईल नंबरशी लिंक असणे आवश्यक आहे.</li>
+                        <li><i class="fas fa-check me-2 text-success"></i> सर्व कागदपत्रे मूळ प्रतीतून स्कॅन केलेली असावीत.</li>
+                        <li><i class="fas fa-check me-2 text-success"></i> अर्जासाठी कोणतेही शुल्क आकारले जात नाही.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="info-card">
+                    <h5>तांत्रिक सहाय्यता (Technical)</h5>
+                    <ul class="list-unstyled lh-lg text-muted small">
+                        <li><i class="fas fa-info-circle me-2 text-primary"></i> पासवर्ड विसरल्यास 'Forgot Password' वर क्लिक करा.</li>
+                        <li><i class="fas fa-info-circle me-2 text-primary"></i> अर्जाची स्थिती 'Track Status' मध्ये तपासता येईल.</li>
+                        <li><i class="fas fa-info-circle me-2 text-primary"></i> अधिक माहितीसाठी जिल्हा केंद्राशी संपर्क साधावा.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="editorial-container">
+        <div class="editorial-text">
+            <small class="text-uppercase fw-bold text-muted mb-3" style="letter-spacing: 4px;">Public Welfare</small>
+            <h2>अष्टपैलू विकास,<br>सर्वसमावेशक शासन.</h2>
+            <p class="text-muted mb-5">From urban infrastructure to rural empowerment, Pragati Node bridges the gap between the state and its people through high-integrity data nodes.</p>
+            <a href="{{ url_for('login') }}" class="btn-obsidian" style="width: fit-content;">Explore Schemes</a>
+        </div>
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200" class="editorial-img" alt="Governance Architecture">
+    </section>
+
+    <footer class="py-5 text-center text-muted small border-top bg-white">
+        <p class="fw-bold mb-0" style="letter-spacing: 5px; opacity: 0.5;">© २०२६ प्रगति नोड | महाराष्ट्र शासन (GOVT. OF MAHARASHTRA)</p>
+    </footer>
+
+</body>
+</html>

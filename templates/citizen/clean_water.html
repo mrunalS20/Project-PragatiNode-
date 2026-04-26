@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crystal Stream Grant | Pragati Node Official</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { 
+            --obsidian: #121212; 
+            --champagne: #c5a059; 
+            --stone: #f8f7f2; 
+            --white: #ffffff;
+            --border-soft: #e8e6e1;
+            --accent-water: #4a90e2;
+        }
+        
+        body { 
+            background: var(--stone); 
+            color: var(--obsidian); 
+            font-family: 'Inter', sans-serif; 
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* 1. OFFICIAL TOP NAVIGATION */
+        .gov-banner {
+            background: var(--white);
+            padding: 20px 80px;
+            border-bottom: 1px solid var(--border-soft);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .portal-logo-link { text-decoration: none; color: var(--obsidian); display: flex; align-items: center; gap: 15px; }
+        .gov-branding-text { border-left: 2px solid var(--obsidian); padding-left: 15px; }
+        .gov-title-mr { display: block; font-weight: 900; font-size: 1.1rem; letter-spacing: -0.5px; }
+        .gov-title-en { display: block; font-size: 0.6rem; color: var(--champagne); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+
+        /* 2. WATER HERO SECTION */
+        .page-hero {
+            position: relative;
+            padding: 100px 0;
+            background: linear-gradient(rgba(248, 247, 242, 0.9), rgba(248, 247, 242, 0.9)), 
+                        url('https://images.unsplash.com/photo-1518173946687-a4c8a9b746f4?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .editorial-title { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 5rem; 
+            font-weight: 900; 
+            line-height: 0.9; 
+            letter-spacing: -3px;
+        }
+        .editorial-title span { font-style: italic; font-weight: 400; color: var(--champagne); }
+
+        .marathi-badge {
+            background: var(--obsidian);
+            color: var(--champagne);
+            padding: 10px 25px;
+            border-radius: 0;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--champagne);
+        }
+
+        /* 3. INFORMATION CARD */
+        .info-card {
+            background: var(--white);
+            border-radius: 0;
+            padding: 70px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-soft);
+            margin-top: -60px;
+        }
+
+        .section-header { 
+            font-family: 'Playfair Display', serif; 
+            font-weight: 800; 
+            font-size: 2rem; 
+            margin-bottom: 35px; 
+            color: var(--obsidian);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .section-header::after { content: ""; flex-grow: 1; height: 1px; background: var(--border-soft); }
+
+        .fluid-box {
+            background: var(--stone);
+            padding: 30px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--accent-water);
+            transition: 0.3s;
+            height: 100%;
+        }
+        .fluid-box:hover { transform: translateX(10px); border-left-color: var(--champagne); }
+
+        .btn-luxe-apply {
+            background: var(--obsidian);
+            color: white;
+            padding: 22px 0;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 4px;
+            font-size: 0.75rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.4s;
+            width: 100%;
+            text-align: center;
+            border: 1px solid var(--obsidian);
+        }
+
+        .btn-luxe-apply:hover {
+            background: transparent;
+            color: var(--obsidian);
+        }
+
+        .doc-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="gov-banner">
+        <a href="{{ url_for('citizen_dashboard') }}" class="portal-logo-link">
+            <div class="gov-branding-text">
+                <span class="gov-title-mr">महाराष्ट्र शासन</span>
+                <span class="gov-title-en">Official Pragati Portal</span>
+            </div>
+        </a>
+        <div class="d-flex align-items-center gap-4 small fw-bold" style="letter-spacing: 1px;">
+            <span class="text-muted text-uppercase" style="font-size: 0.6rem;">JAL SHAKTI DIVISION</span>
+            <a href="{{ url_for('logout') }}" class="text-danger text-decoration-none">TERMINATE SESSION</a>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container text-center">
+            <span class="marathi-badge">जल जीवन मिशन (नळ पाणी योजना)</span>
+            <h1 class="editorial-title">The Crystal Stream<br><span>Tap Grant.</span></h1>
+            <p class="text-muted mt-4 small fw-bold text-uppercase" style="letter-spacing: 5px;">Pure Water Access for Every Maharashtra Household</p>
+        </div>
+    </section>
+
+    <div class="container pb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-11">
+                <div class="info-card">
+                    <div class="row g-5">
+                        <div class="col-md-7 pe-lg-5">
+                            <h2 class="section-header">Aqueous Insight</h2>
+                            <p class="text-muted mb-5" style="line-height: 1.8; font-size: 0.95rem;">
+                                The **Crystal Stream Tap Grant** is a priority state mission to provide Functional Household Tap Connections (FHTC) to every rural and suburban node. By ensuring safe, treated, and piped drinking water, the Government of Maharashtra aims to eradicate water-borne diseases and reduce the manual labor of fetching water, significantly enhancing the quality of life for families.
+                            </p>
+                            
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <div class="fluid-box">
+                                        <h6 class="fw-bold text-uppercase" style="letter-spacing: 2px; font-size: 0.75rem; color: var(--champagne);">Direct Linkage / थेट नळ जोडणी</h6>
+                                        <p class="small text-muted mb-0 mt-2">State-funded pipeline infrastructure from the primary reservoir directly to your domestic node.</p>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="fluid-box">
+                                        <h6 class="fw-bold text-uppercase" style="letter-spacing: 2px; font-size: 0.75rem; color: var(--champagne);">Quality Control / पाणी शुद्धता</h6>
+                                        <p class="small text-muted mb-0 mt-2">Continuous water quality monitoring by district labs to ensure adherence to safety standards.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-5">
+                            <div class="p-4 border-start border-light ps-lg-5 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <h6 class="fw-bold text-uppercase small mb-4" style="letter-spacing: 3px; color: var(--champagne);">Required Checklist</h6>
+                                    <ul class="list-unstyled small doc-list">
+                                        <li><i class="fas fa-check-circle me-3 text-success"></i> House Tax Receipt (Namuna 8 / नमुना ८)</li>
+                                        <li><i class="fas fa-check-circle me-3 text-success"></i> Aadhaar Card (OTP Linked)</li>
+                                        <li><i class="fas fa-check-circle me-3 text-success"></i> Resident Proof (Voter ID/Domicile)</li>
+                                        <li><i class="fas fa-check-circle me-3 text-success"></i> Digital Photo of Property Entrance</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="mt-5">
+                                    <a href="{{ url_for('apply_scheme', scheme='Clean Water') }}" class="btn-luxe-apply">
+                                        Initiate Connection Filing
+                                    </a>
+                                    <p class="text-center mt-3 text-muted" style="font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;">Node Survey within 5 Business Days</p>
+                                </div>
+
+                                <div class="mt-4 p-3 text-center" style="background: #fffcf5; border: 1px solid #f0e6d2;">
+                                    <small class="fw-bold text-muted" style="font-size: 0.65rem; letter-spacing: 1px;">
+                                        "पाणी आडवा पाणी जिरवा - प्रगतीकडे पाऊल"
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-5 text-center opacity-50 fw-bold small" style="letter-spacing: 5px;">
+        © 2026 PRAGATI NODE | MAHARASHTRA WATER & SANITATION BOARD
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officer Portal | Pragati Node</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --cobalt: #1e3a8a; 
+            --sky-pale: #f0f4f8;
+            --gold-muted: #b4945c;
+            --slate: #475569;
+            --white: #ffffff;
+        }
+        
+        body { 
+            /* Subtle geometric background for a professional touch */
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            color: var(--slate);
+            font-family: 'Outfit', sans-serif; 
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        /* Top Administrative Branding */
+        .admin-header {
+            background: var(--white);
+            padding: 20px 60px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .gov-title-block h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin: 0;
+            color: var(--cobalt);
+            line-height: 1.1;
+        }
+
+        .gov-title-block span {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: var(--gold-muted);
+        }
+
+        /* Executive Hero Card */
+        .officer-hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+            padding: 50px 60px;
+            margin: 30px 60px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(30, 58, 138, 0.2);
+        }
+
+        /* Decorative background element for the hero */
+        .officer-hero::after {
+            content: "ADMIN";
+            position: absolute;
+            right: -20px;
+            bottom: -30px;
+            font-size: 10rem;
+            font-weight: 900;
+            opacity: 0.05;
+            letter-spacing: -5px;
+        }
+
+        .officer-hero h1 { font-family: 'Playfair Display', serif; font-size: 2.8rem; margin: 0; }
+        .officer-hero p { opacity: 0.9; margin-top: 10px; font-weight: 300; font-size: 1.1rem; }
+
+        /* KPI Dashboard Cards */
+        .kpi-row { padding: 0 60px; margin-bottom: 40px; }
+        
+        .kpi-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #f1f5f9;
+        }
+
+        .kpi-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+
+        .icon-box {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cobalt);
+            font-size: 1.4rem;
+        }
+
+        .kpi-data h3 { font-size: 1.6rem; font-weight: 800; margin: 0; color: var(--cobalt); }
+        .kpi-data span { font-size: 0.65rem; text-transform: uppercase; font-weight: 700; color: #94a3b8; letter-spacing: 1px; }
+
+        /* Main Records Table */
+        .content-section { padding: 0 60px 60px 60px; }
+
+        .table-wrap {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        .table-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .table thead th {
+            background: transparent;
+            border-bottom: 1px solid #f1f5f9;
+            color: #64748b;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding-bottom: 15px;
+        }
+
+        .table tbody tr { vertical-align: middle; transition: 0.2s; }
+        .table tbody tr:hover { background-color: #f8fafc; }
+
+        /* Status & Action UI */
+        .btn-verify {
+            background: var(--white);
+            color: var(--cobalt);
+            border: 1px solid var(--cobalt);
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 8px 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-verify:hover { background: var(--cobalt); color: white; }
+
+        .status-badge {
+            background: #fffbeb;
+            color: #b45309;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: 1px solid #fef3c7;
+        }
+
+        .logout-pill {
+            background: #fff1f2;
+            color: #e11d48;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.75rem;
+            transition: 0.2s;
+        }
+        .logout-pill:hover { background: #ffe4e6; }
+
+    </style>
+</head>
+<body>
+
+    <nav class="admin-header">
+        <div class="gov-title-block">
+            <h2>महाराष्ट्र शासन</h2>
+            <span>Pragati Node Command</span>
+        </div>
+        <div class="d-flex align-items-center gap-4">
+            <div class="text-end d-none d-md-block">
+                <p class="m-0 fw-bold small text-dark" style="text-transform: uppercase; letter-spacing: 1px;">Officer: {{ session['username'] }}</p>
+                <p class="m-0 text-muted" style="font-size: 0.6rem;">Administrative Session Active</p>
+            </div>
+            <a href="/logout" class="logout-pill">Disconnect</a>
+        </div>
+    </nav>
+
+    <div class="officer-hero">
+        <h1>Administrative Dashboard</h1>
+        <p>Awaiting <strong>{{ applications|length }}</strong> digital filings for node verification.</p>
+    </div>
+
+    <div class="kpi-row row g-4">
+        <div class="col-md-3">
+            <div class="kpi-card">
+                <div class="icon-box"><i class="fas fa-inbox"></i></div>
+                <div class="kpi-data">
+                    <span>Pending</span>
+                    <h3>{{ applications|length }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="kpi-card">
+                <div class="icon-box" style="color: #10b981;"><i class="fas fa-file-signature"></i></div>
+                <div class="kpi-data">
+                    <span>Resolved</span>
+                    <h3>842</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="kpi-card">
+                <div class="icon-box" style="color: #f59e0b;"><i class="fas fa-network-wired"></i></div>
+                <div class="kpi-data">
+                    <span>Node Status</span>
+                    <h3>Stable</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="kpi-card">
+                <div class="icon-box" style="color: #6366f1;"><i class="fas fa-shield-check"></i></div>
+                <div class="kpi-data">
+                    <span>Encryption</span>
+                    <h3>SSL-256</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="content-section">
+        <div class="table-wrap">
+            <div class="table-header-flex">
+                <h5 class="fw-bold m-0" style="color: var(--cobalt); letter-spacing: -0.5px;">Verification Queue</h5>
+                <span class="text-muted small">Updated: Mar 29, 2026</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Reference ID</th>
+                            <th>Citizen Node</th>
+                            <th>Service Category</th>
+                            <th>Filing Status</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for app in applications %}
+                        <tr>
+                            <td class="fw-bold text-dark" style="font-size: 0.8rem;">PRG-{{ app.id + 1000 }}</td>
+                            <td>
+                                <span class="small fw-semibold text-muted">{{ app.citizen_id }}</span>
+                            </td>
+                            <td>
+                                <span class="small fw-bold">{{ app.application_type }}</span>
+                            </td>
+                            <td><span class="status-badge">{{ app.status }}</span></td>
+                            <td class="text-end">
+                                <a href="{{ url_for('verify_application', app_id=app.id) }}" class="btn-verify">Review</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">
+                                <p class="m-0">No records found in the current stream.</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center pb-5">
+        <p class="small text-muted" style="letter-spacing: 2px; opacity: 0.6;">PRAGATI NODE ADMINISTRATION | २०२६</p>
+    </footer>
+
+</body>
+</html>

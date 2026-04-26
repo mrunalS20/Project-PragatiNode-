@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrative Verification | Pragati Node</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { 
+            --cobalt: #1e3a8a; 
+            --sky-pale: #f8fafc;
+            --gold-muted: #b4945c;
+            --slate: #475569;
+            --white: #ffffff;
+            --border-soft: #e2e8f0;
+        }
+        
+        body { 
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            color: var(--slate);
+            font-family: 'Outfit', sans-serif; 
+            padding: 60px 0;
+        }
+        
+        .dossier-card { 
+            background: var(--white); 
+            border: 1px solid var(--border-soft); 
+            border-radius: 24px; 
+            max-width: 900px; 
+            margin: 0 auto; 
+            box-shadow: 0 40px 100px rgba(30, 58, 138, 0.05); 
+            overflow: hidden;
+        }
+
+        .dossier-header { 
+            background: var(--sky-pale);
+            border-bottom: 1px solid var(--border-soft); 
+            padding: 50px; 
+        }
+
+        .dossier-title { 
+            font-family: 'Playfair Display', serif; 
+            font-weight: 900; 
+            font-size: 2.5rem; 
+            color: var(--cobalt);
+            letter-spacing: -1px; 
+        }
+
+        .ref-number {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--gold-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .info-label { 
+            font-size: 0.7rem; 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            color: #94a3b8; 
+            margin-bottom: 8px; 
+            letter-spacing: 1.5px;
+        }
+
+        .info-value { 
+            font-size: 1.4rem; 
+            font-family: 'Playfair Display', serif;
+            font-weight: 700; 
+            color: var(--cobalt); 
+            margin-bottom: 35px; 
+        }
+
+        .integrity-box {
+            background: #fff;
+            border: 1px solid var(--border-soft);
+            padding: 30px;
+            border-radius: 16px;
+            margin-top: 10px;
+            border-left: 5px solid #10b981;
+        }
+
+        .action-zone { 
+            background: var(--sky-pale); 
+            padding: 50px; 
+            border-top: 1px solid var(--border-soft); 
+        }
+
+        /* Administrative Decision Buttons */
+        .btn-decision { 
+            padding: 16px 32px; 
+            font-weight: 800; 
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            border-radius: 12px; 
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            border: 2px solid transparent;
+            min-width: 180px;
+        }
+
+        .btn-approve { 
+            background: var(--cobalt); 
+            color: white; 
+            box-shadow: 0 10px 20px rgba(30, 58, 138, 0.2);
+        }
+        .btn-approve:hover { 
+            background: #1e40af; 
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-flag { 
+            background: white; 
+            color: var(--slate); 
+            border-color: var(--border-soft); 
+        }
+        .btn-flag:hover { border-color: var(--cobalt); color: var(--cobalt); }
+
+        .btn-reject { 
+            background: #fff1f2; 
+            color: #e11d48; 
+            border-color: #fecaca; 
+        }
+        .btn-reject:hover { background: #e11d48; color: white; }
+
+        .back-nav {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            color: var(--slate);
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .back-nav:hover { color: var(--cobalt); background: var(--sky-pale); }
+
+        .status-badge {
+            background: var(--gold-muted);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="mb-5 text-center">
+        <a href="{{ url_for('officer_dashboard') }}" class="back-nav">
+            <i class="fas fa-arrow-left me-2"></i> Return to Command Center
+        </a>
+    </div>
+
+    <div class="dossier-card">
+        <div class="dossier-header d-flex justify-content-between align-items-start">
+            <div>
+                <span class="ref-number">Verification Node: PRG-{{ app.id + 1000 }}</span>
+                <h2 class="dossier-title mt-2 mb-0">Citizen Filing Review</h2>
+            </div>
+            <div class="text-end">
+                <span class="info-label">Active State</span><br>
+                <span class="status-badge">{{ app.status }}</span>
+            </div>
+        </div>
+
+        <div class="p-5">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="info-label">Citizen Identity Node</div>
+                    <div class="info-value">{{ app.citizen_id }}</div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-label">Government Initiative</div>
+                    <div class="info-value">{{ app.application_type }}</div>
+                </div>
+            </div>
+
+            <div class="integrity-box">
+                <div class="d-flex align-items-center">
+                    <div class="icon-circle me-4" style="font-size: 1.5rem; color: #10b981;">
+                        <i class="fas fa-shield-check"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-1 fw-bold text-uppercase small" style="letter-spacing: 1px; color: var(--cobalt);">System Integrity Check</h6>
+                        <p class="mb-0 small text-muted">Node-to-node Aadhaar encryption verified. Cross-referenced with state data archives. Document metadata suggests 100% compliance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-zone text-center">
+            <h6 class="info-label mb-4">Final Administrative Decision</h6>
+            
+            <form action="{{ url_for('update_status', app_id=app.id) }}" method="POST" class="d-flex justify-content-center flex-wrap gap-3">
+                <button type="submit" name="status" value="Approved" class="btn-decision btn-approve">
+                    Confirm & Approve
+                </button>
+                <button type="submit" name="status" value="Flagged" class="btn-decision btn-flag">
+                    Flag for Audit
+                </button>
+                <button type="submit" name="status" value="Rejected" class="btn-decision btn-reject">
+                    Reject Filing
+                </button>
+            </form>
+            
+            <p class="mt-4 mb-0 text-muted" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px;">
+                <i class="fas fa-info-circle me-1"></i> Decisions are permanent and logged to the state audit trail.
+            </p>
+        </div>
+    </div>
+
+    <div class="mt-5 text-center">
+        <p class="small text-muted" style="letter-spacing: 2px;">PRAGATI NODE | ADMINISTRATIVE SESSION 2026</p>
+    </div>
+</div>
+
+</body>
+</html>

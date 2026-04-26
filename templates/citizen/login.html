@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Login | Pragati Node</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { 
+            --obsidian: #121212; 
+            --champagne: #c5a059; 
+            --stone: #f8f7f2; 
+            --white: #ffffff;
+            --soft-border: #e8e6e1;
+        }
+        
+        body { 
+            background-color: var(--stone); 
+            color: var(--obsidian); 
+            font-family: 'Inter', sans-serif; 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin: 0;
+            background-image: radial-gradient(circle at top right, rgba(197, 160, 89, 0.05), transparent);
+        }
+
+        .login-card { 
+            background: var(--white); 
+            border: 1px solid var(--soft-border); 
+            padding: 60px 50px; 
+            width: 100%; 
+            max-width: 500px; 
+            box-shadow: 0 40px 100px rgba(0,0,0,0.04); 
+            position: relative;
+            text-align: center;
+        }
+
+        /* Top Gold Accent */
+        .login-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--champagne);
+        }
+
+        .rajmudra-header {
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: var(--obsidian);
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .gov-sub-label {
+            display: block;
+            font-size: 0.6rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--champagne);
+            margin-bottom: 40px;
+        }
+
+        .brand { 
+            font-family: 'Playfair Display', serif; 
+            font-weight: 900; 
+            font-size: 2.2rem; 
+            letter-spacing: -1.5px;
+            color: var(--obsidian);
+            margin-bottom: 5px;
+        }
+
+        h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-style: italic;
+            font-size: 1.4rem;
+            margin-bottom: 35px;
+            color: var(--obsidian);
+        }
+
+        .form-label {
+            display: block;
+            text-align: left;
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--champagne);
+            margin-bottom: 10px;
+        }
+
+        .form-control { 
+            background: var(--stone); 
+            border: 1px solid var(--soft-border); 
+            color: var(--obsidian); 
+            border-radius: 0; 
+            padding: 18px; 
+            font-size: 0.85rem;
+            transition: 0.4s;
+        }
+
+        .form-control:focus { 
+            background: var(--white); 
+            border-color: var(--obsidian); 
+            box-shadow: none;
+            outline: none;
+        }
+
+        .btn-luxe { 
+            background: var(--obsidian); 
+            color: var(--white); 
+            font-weight: 800; 
+            width: 100%; 
+            border-radius: 0; 
+            padding: 18px; 
+            border: 1px solid var(--obsidian); 
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.75rem;
+            transition: 0.4s;
+            margin-top: 20px;
+        }
+
+        .btn-luxe:hover { 
+            background: var(--champagne);
+            border-color: var(--champagne);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .marathi-instruction {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 25px;
+            padding: 10px;
+            background: #fffcf5;
+            border: 1px solid #f0e6d2;
+        }
+
+        .footer-links {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--soft-border);
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #999;
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--obsidian);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <span class="rajmudra-header">"प्रतिपच्चंद्रलेखेव वर्धिष्णुर्विश्ववंदिता"</span>
+        <span class="gov-sub-label">Government of Maharashtra</span>
+        
+        <div class="brand">PRAGATI NODE.</div>
+        <h4>नागरिक लॉगिन (Citizen Login)</h4>
+
+        <div class="marathi-instruction">
+            <i class="fas fa-lock me-2 text-warning"></i>
+            कृपया आपला <strong>आधार क्रमांक</strong> किंवा युजरनेम वापरून लॉग इन करा.
+        </div>
+
+        <form method="POST">
+            <div class="mb-4">
+                <label class="form-label">वापरकर्ता नाव (Username / Aadhaar)</label>
+                <input type="text" name="username" class="form-control" placeholder="ENTER YOUR ID" required autofocus>
+            </div>
+            <div class="mb-5">
+                <label class="form-label">पासवर्ड (Password)</label>
+                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="btn-luxe">प्रवेश करा (Sign In)</button>
+        </form>
+        
+        <div class="footer-links">
+            <a href="/" class="back-link">
+                <i class="fas fa-arrow-left me-2"></i> मुखपृष्ठावर जा (Back to Home)
+            </a>
+            <span class="mx-3 text-muted opacity-25">|</span>
+            <a href="{{ url_for('forgot_password') }}" class="back-link">पासवर्ड विसरलात?</a>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officer Authentication | Pragati Node</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { 
+            --cobalt: #1e3a8a; 
+            --cobalt-light: #1e40af;
+            --gold-muted: #b4945c;
+            --slate: #475569;
+            --white: #ffffff;
+            --sky-pale: #f8fafc;
+        }
+        
+        body { 
+            background-color: #f1f5f9;
+            background-image: radial-gradient(#cbd5e1 0.5px, transparent 0.5px);
+            background-size: 30px 30px;
+            font-family: 'Outfit', sans-serif; 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin: 0;
+        }
+
+        .login-card { 
+            background: var(--white); 
+            border: 1px solid #e2e8f0; 
+            border-radius: 24px; 
+            padding: 60px 50px; 
+            width: 100%; 
+            max-width: 480px; 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08); 
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative Accent Top */
+        .login-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, var(--cobalt), var(--gold-muted));
+        }
+
+        .gov-header {
+            margin-bottom: 40px;
+        }
+
+        .gov-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            color: var(--cobalt);
+            font-size: 1.8rem;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+        .gov-header span {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: var(--gold-muted);
+            display: block;
+            margin-top: 5px;
+        }
+
+        .badge-secure { 
+            font-size: 0.6rem; 
+            font-weight: 800; 
+            letter-spacing: 2px; 
+            color: #10b981; 
+            text-transform: uppercase;
+            background: #ecfdf5;
+            padding: 6px 16px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: var(--slate);
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--cobalt);
+            margin-bottom: 10px;
+        }
+
+        .form-control { 
+            background: var(--sky-pale); 
+            border: 1px solid #e2e8f0; 
+            color: #1e293b; 
+            border-radius: 12px; 
+            padding: 15px 18px; 
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .form-control:focus { 
+            background: #fff; 
+            border-color: var(--cobalt); 
+            box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.05); 
+            outline: none;
+        }
+
+        .btn-officer { 
+            background: var(--cobalt); 
+            color: #fff; 
+            font-weight: 700; 
+            width: 100%; 
+            border-radius: 12px; 
+            padding: 16px; 
+            border: none; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 15px;
+            box-shadow: 0 10px 15px -3px rgba(30, 58, 138, 0.2);
+        }
+
+        .btn-officer:hover { 
+            background: var(--cobalt-light);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(30, 58, 138, 0.25);
+        }
+
+        .exit-link {
+            display: inline-block;
+            margin-top: 35px;
+            text-decoration: none;
+            color: #94a3b8;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .exit-link:hover {
+            color: var(--cobalt);
+        }
+
+        .marathi-brand {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--cobalt);
+            display: block;
+            margin-bottom: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card text-center">
+        <div class="gov-header">
+            <span class="marathi-brand">महाराष्ट्र शासन</span>
+            <h2>Pragati Node</h2>
+            <span>Administrative Gateway</span>
+        </div>
+
+        <div class="badge-secure">
+            <i class="fas fa-shield-check me-2"></i> SSL Secured Auth Line
+        </div>
+
+        <h3>Officer Login</h3>
+        
+        <form method="POST">
+            <div class="mb-4 text-start">
+                <label class="form-label">Administrative ID</label>
+                <div class="input-group">
+                    <input type="text" name="username" class="form-control" placeholder="E.g. OFC-4492" required autofocus>
+                </div>
+            </div>
+            <div class="mb-5 text-start">
+                <label class="form-label">Security Key</label>
+                <div class="input-group">
+                    <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-officer">Authorize Session</button>
+        </form>
+        
+        <div class="mt-2">
+            <a href="/" class="exit-link">
+                <i class="fas fa-power-off me-2"></i> Terminate Connection
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
